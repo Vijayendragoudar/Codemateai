@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CodeMate AI</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>CodeMate AI</h1>
+      <p class="tagline">Paste code. Get a simple explanation.</p>
+
+      <div class="input-section">
+        <div class="upload-area" id="uploadArea">
+          <div class="upload-content">
+            <span class="upload-icon">📁</span>
+            <p>Drop a code file here or click to browse</p>
+            <input
+              type="file"
+              id="fileInput"
+              accept=".js,.py,.java,.cpp,.c,.html,.css,.php,.rb,.go,.rs,.kt,.swift,.ts,.jsx,.tsx,.vue,.sql,.sh,.bat"
+              hidden
+            />
+          </div>
+        </div>
+
+        <div class="textarea-container">
+          <div class="language-badge" id="languageBadge">📄 Auto-detect</div>
+          <textarea
+            id="codeInput"
+            placeholder="Paste your code here..."
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="button-group">
+        <button class="clear-btn" onclick="clearAll()">Clear</button>
+        <button class="analyze-btn" onclick="explainCode()">
+          <span class="btn-text">Explain Code</span>
+          <div class="loading-spinner" id="loadingSpinner"></div>
+        </button>
+      </div>
+
+      <div class="output-container">
+        <div class="output-header" id="outputHeader" style="display: none">
+          <span>Explanation</span>
+          <button
+            class="copy-btn"
+            onclick="copyToClipboard()"
+            title="Copy to clipboard"
+          >
+            📋
+          </button>
+        </div>
+        <div id="output" class="output"></div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
